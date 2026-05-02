@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest md-diagrams-testing --typescript --tailwind --app --no-eslint --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000 -o /dev/null -w \"%{http_code}\")",
+      "Bash(node -e ' *)",
+      "Bash(node *)",
+      "Bash(ffmpeg -i \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/mdDIagramUi.mp4\" -vf \"fps=1\" \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/frames/frame_%03d.png\" -y)",
+      "Bash(ffmpeg -i \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/mdDIagramUi.mp4\" -vf \"fps=1/5,scale=960:540\" \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/frames/frame_%03d.png\" -y)",
+      "Bash(ffmpeg -i \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/mdDIagramUi.mp4\" -vf \"fps=1/3,scale=1280:720,crop=640:720:640:0\" \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/frames/right_%03d.png\" -y)",
+      "Bash(ffmpeg -i \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/mdDIagramUi.mp4\" -vf \"fps=1/3,scale=1280:720,crop=640:720:0:0\" \"E:/Projects/MD diagrams test/md-diagrams-testing/assets/frames/left_%03d.png\" -y)",
+      "Bash(taskkill /PID 6784 /F)",
+      "Bash(ffmpeg -i \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\featuretest.mp4\" -vf \"fps=2\" \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\fframes\\\\frame_%04d.png\" -y)",
+      "Bash(ffmpeg -i \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\diagrampreviewFesturesFlow.mp4\" -vf \"fps=1\" \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\frame_%03d.png\")",
+      "Bash(Start-Process -NoNewWindow -FilePath \"cmd\" -ArgumentList \"/c npm run dev > dev-output.txt 2>&1\")"
+    ]
+  }
+}

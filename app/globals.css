@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f8f9fa;
+  --bg-panel: #ffffff;
+  --bg-header: #f1f3f5;
+  --border-color: #dee2e6;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --node-fill: #ececff;
+  --node-stroke: #9370db;
+  --node-text: #131300;
+  --edge-stroke: #333333;
+  --subgraph-fill: #fafafa;
+  --subgraph-stroke: #999999;
+  --toolbar-bg: #ffffff;
+  --toolbar-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  --menu-bg: #ffffff;
+  --menu-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  --selection-color: #2563eb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg-canvas: #1a1b1e;
+  --bg-panel: #25262b;
+  --bg-header: #1c1d22;
+  --border-color: #373a40;
+  --text-primary: #e9ecef;
+  --text-secondary: #adb5bd;
+  --accent: #4dabf7;
+  --accent-hover: #74c0fc;
+  --node-fill: #1e3a5f;
+  --node-stroke: #4dabf7;
+  --node-text: #bde0fe;
+  --edge-stroke: #94a3b8;
+  --subgraph-fill: #1e2a3a;
+  --subgraph-stroke: #4dabf7;
+  --toolbar-bg: #2c2e33;
+  --toolbar-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  --menu-bg: #2c2e33;
+  --menu-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  --selection-color: #4dabf7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+
+@keyframes fadeInNode {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInEdge {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.node-enter {
+  animation: fadeInNode 0.25s ease forwards;
+}
+
+.edge-enter {
+  animation: fadeInEdge 0.3s ease forwards;
+}
+
+.menu-item-hover:hover {
+  background: rgba(128,128,128,0.1) !important;
+  border-radius: 6px;
+}
+
