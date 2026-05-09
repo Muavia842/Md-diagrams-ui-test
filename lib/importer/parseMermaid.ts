@@ -318,7 +318,7 @@ function manualTokenize(line: string): LineSegment[] | null {
     return str.slice(start, pos)
   }
 
-  function readConnector(): string | null {
+  function readConnector(): { conn: string; inlineLabel: string } | null {
     skipWS()
     const start = pos
     // Connectors: --- --> -.- -.-> ==> === --x --o -- -
@@ -328,7 +328,39 @@ function manualTokenize(line: string): LineSegment[] | null {
       pos++
     }
     const conn = str.slice(start, pos)
-    return conn.length > 0 ? conn : null
+    if (conn.length === 0) return null
+
+    // Handle "-- label text -->" inline label syntax (label between opening dashes and closing arrow)
+    // e.g. "A -- Yes --> B" or "A -- some text --> B"
+    // If connector so far is "--" or similar (no ">") and next non-space chars are text followed by "-->"-style connector,
+    // consume that text as the inline label.
+    let inlineLabel = ''
+    if (!conn.includes('>') && !conn.includes('x') && !conn.includes('o')) {
+      skipWS()
+      // Peek ahead: if next char is a word char (not | or -), this could be an inline label
+      if (pos < str.length && /\w/.test(str[pos])) {
+        // Look ahead for a closing connector (-- or --> etc.) preceded by text
+        const rest = str.slice(pos)
+        const inlineLabelMatch = rest.match(/^([\w][^|>]*?)\s*(-{1,3}(?:\.{1,2})?-{0,2}>?|={2,3}>?|--?[xo])/)
+        if (inlineLabelMatch) {
+          inlineLabel = inlineLabelMatch[1].trim()
+          pos += inlineLabelMatch[1].length
+          // Skip whitespace before the closing connector
+          skipWS()
+          // Read the closing connector
+          const closeStart = pos
+          while (pos < str.length && (str[pos] === '-' || str[pos] === '=' || str[pos] === '.' || str[pos] === '>' || str[pos] === 'x' || str[pos] === 'o')) {
+            pos++
+          }
+          // The full connector is opening + closing (e.g. "--" + "-->")
+          // We return the closing part as the canonical connector for type detection
+          const closingConn = str.slice(closeStart, pos)
+          return { conn: closingConn || conn, inlineLabel }
+        }
+      }
+    }
+
+    return { conn, inlineLabel }
   }
 
   function readEdgeLabel(): string {
@@ -352,16 +384,18 @@ function manualTokenize(line: string): LineSegment[] | null {
     skipWS()
     if (pos >= str.length) break
 
-    const connector = readConnector()
-    if (!connector) break
+    const connResult = readConnector()
+    if (!connResult) break
 
-    const edgeLabel = readEdgeLabel()
+    // Pipe-style label takes priority; inline label (-- text -->) used as fallback
+    const pipeLabel = readEdgeLabel()
+    const edgeLabel = pipeLabel || connResult.inlineLabel
     skipWS()
 
     const nextNode = readNodeToken()
     if (!nextNode) break
 
-    segments.push({ node: nextNode, connector, edgeLabel })
+    segments.push({ node: nextNode, connector: connResult.conn, edgeLabel })
   }
 
   return segments.length >= 2 ? segments : null

@@ -16,7 +16,9 @@
       "Bash(taskkill /PID 6784 /F)",
       "Bash(ffmpeg -i \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\featuretest.mp4\" -vf \"fps=2\" \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\fframes\\\\frame_%04d.png\" -y)",
       "Bash(ffmpeg -i \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\diagrampreviewFesturesFlow.mp4\" -vf \"fps=1\" \"E:\\\\Projects\\\\MD diagrams test\\\\md-diagrams-testing\\\\assets\\\\frame_%03d.png\")",
-      "Bash(Start-Process -NoNewWindow -FilePath \"cmd\" -ArgumentList \"/c npm run dev > dev-output.txt 2>&1\")"
+      "Bash(Start-Process -NoNewWindow -FilePath \"cmd\" -ArgumentList \"/c npm run dev > dev-output.txt 2>&1\")",
+      "Bash(ls -la app/)",
+      "Bash(ls -la src/)"
     ]
   }
 }
